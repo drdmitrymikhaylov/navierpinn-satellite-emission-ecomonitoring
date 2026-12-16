@@ -1,5 +1,25 @@
 # Changelog
 
+## 2026-12-16
+
+- The 2026-10-23 section ended with the rate at 2 km spacing having to come "from a met
+  measurement or from the satellite column". `analysis/column_prior_check.py` prices the
+  column: a crosswind-integrated column reads Q/u whatever the class, so with the wind speed
+  known it is a rate reading, entered as a Gaussian prior on the rate (ridge closed form) in
+  the same estimator, with a lognormal error of ± 50 / 30 / 20 / 10 %. Same seeds as before
+  (the rows without a column reproduce the 10-23 rows trial for trial). At 2 km the true class
+  is picked in 80 → 128 / 155 / 166 / 180 of 200 trials and the fitted-class rate goes from
+  [0.40-3.90] to [0.45-1.28] with a ± 50 % column and [0.87-1.12] with ± 10 %; with the class
+  known the median position error goes 719 → 527 m (± 10 %) because the rate-distance trade is
+  gone. The towers' own rate reading is worth a 20-30 % column at 2 km and a 10 % column at
+  1 km; at 1 km the column buys nothing in position (118 / 115 / 119 m against 113 m) until
+  ± 10 % (107 m). On the 21 trials the towers miss at 2 km the rate becomes the column's. A
+  wind-speed error passes through the column untouched (both read Q/u), and a 10 kg/h source
+  is below every current column instrument's detection limit - by linearity the table is a
+  1 t/h source read by σ = 100 µg/m³ towers. New README section "The column as one more
+  reading", `results/column_prior_check.json` (every trial stored), `tests/test_column_prior.py`
+  (5 tests); two pointer sentences in the 10-23 section.
+
 ## 2026-10-23
 
 - The localisation estimator had been handed the true stability class and wind speed.
